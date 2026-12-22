@@ -1,0 +1,25 @@
+
+
+2. Build the Docker image:
+       docker build -t program-4 .
+
+3. Verify the image:
+       docker images
+
+4. Run the container:
+       docker run -it -p 3000:3000 program-4
+
+5. Expected terminal output:
+       Server running at http://localhost:3000
+
+(Note: Prefix docker commands with "sudo" if permission is denied.)
+
+6. Press Ctrl + C in the terminal to stop the container.
+
+7. Remove container and delete image (cleanup):
+       docker container ls -a
+       docker container stop <container-id>
+       docker container rm <container-id>
+       docker image rm program-4
+
+8. Git commands 
