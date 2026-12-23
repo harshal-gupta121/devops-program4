@@ -1,13 +1,7 @@
-# Stage 1 - Build Stage
-FROM node:18 AS build
+# 
+FROM node:18-alpine
 WORKDIR /app
-COPY package*.json ./
-RUN npm install
-COPY . .
-
-# Stage 2 - Runtime Stage
-FROM node:18-slim
-WORKDIR /app
-COPY --from=build /app /app
+RUN npm init -y && npm install express
+COPY index.js
 EXPOSE 3000
 CMD ["node", "index.js"]
