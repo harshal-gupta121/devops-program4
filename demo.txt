@@ -1,25 +1,58 @@
+git config --global user.name "Your Name"
+git config --global user.email "your-github-email@example.com"
+git config --global --list
+
+Step 1: Make the folder and move into it
+
+mkdir program-4
+cd program-4
+
+Step 2: Create package.json
+npm init -y
+
+Step 3: Add the dependency
+npm install express
+
+Step 4A: Add .gitignore and .dockerignore (addition)
+
+printf "node_modules\n" > .gitignore
+printf "node_modules\n.git\n" > .dockerignore
+
+Step 4B: Test the image locally before pushing (addition)
+docker build -t program-4 .
+
+docker run -d -p 3000:3000 --name git-docker-container program-4
+docker ps
+curl http://localhost:3000
+
+docker rm -f git-docker-container
 
 
-2. Build the Docker image:
-       docker build -t program-4 .
+Step 5: Create a new repository on GitHub
 
-3. Verify the image:
-       docker images
+Sign in to GitHub. Make a repo and a PAT token
 
-4. Run the container:
-       docker run -it -p 3000:3000 program-4
 
-5. Expected terminal output:
-       Server running at http://localhost:3000
+Step 6: Initialise the Git repository locally
 
-(Note: Prefix docker commands with "sudo" if permission is denied.)
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git status
 
-6. Press Ctrl + C in the terminal to stop the container.
 
-7. Remove container and delete image (cleanup):
-       docker container ls -a
-       docker container stop <container-id>
-       docker container rm <container-id>
-       docker image rm program-4
+Step 7: Link to the remote repository (Figure 15)
 
-8. Git commands 
+git remote add origin https://github.com/<username>/<repo>.git
+git remote -v
+
+
+Step 8: Push the code to GitHub
+git push -u origin main
+
+
+Step 9: Build the image directly from the Git repository (public repo, Git installed on the VM):
+
+docker build -t program-4-git https://github.com/<username>/<repo>.git#main
+docker images
